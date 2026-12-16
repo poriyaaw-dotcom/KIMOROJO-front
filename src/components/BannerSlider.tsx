@@ -4,19 +4,15 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-// MOBILE: Mobile-specific images
+// MOBILE: Keep only slides 2, 3, 6 (removed 1, 4, 5)
 const mobileBanners = [
-  { id: 1, type: 'image', src: "/images/slider-1-mobile.jpg" },
   { id: 2, type: 'image', src: "/images/slider-2-mobile.jpg" },
   { id: 3, type: 'image', src: "/images/slider-3-mobile.jpg" },
-  { id: 4, type: 'image', src: "/images/slider-4-mobile.jpg" },
-  { id: 5, type: 'image', src: "/images/slider-5-mobile.jpg" },
   { id: 6, type: 'image', src: "/images/slider-6-mobile.jpg" },
 ];
 
-// DESKTOP: Video FIRST, then ONLY the pictures you have on the server (1 and 2)
+// DESKTOP: Removed the video (gif), keep only slider-1.jpg and slider-2.jpg
 const desktopBanners = [
-  { id: 100, type: 'video', src: "/images/slider-desktop.mp4" },
   { id: 1, type: 'image', src: "/images/slider-1.jpg" },
   { id: 2, type: 'image', src: "/images/slider-2.jpg" },
 ];
@@ -52,23 +48,11 @@ export default function BannerSlider() {
             }`}
           >
             <Link href="/shop" className="block w-full h-full">
-              {banner.type === 'video' ? (
-                <video 
-                  autoPlay 
-                  loop 
-                  muted 
-                  playsInline 
-                  className="w-full h-full object-cover"
-                >
-                  <source src={banner.src} type="video/mp4" />
-                </video>
-              ) : (
-                <img
-                  src={banner.src}
-                  alt={`Desktop Banner ${index + 1}`}
-                  className="w-full h-full object-cover" 
-                />
-              )}
+              <img
+                src={banner.src}
+                alt={`Desktop Banner ${index + 1}`}
+                className="w-full h-full object-cover" 
+              />
             </Link>
           </div>
         ))}
