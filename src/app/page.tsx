@@ -8,6 +8,7 @@ import { Suspense } from "react";
 
 // --- BILINGUAL SEO METADATA FOR HOMEPAGE ---
 export const metadata: Metadata = {
+  metadataBase: new URL('https://kimorojo.ir'),
   title: 'KIMOROJO | Premium Handcrafted Gold & Silver Jewelry | جواهرات دست‌ساز طلا و نقره',
   description: 'Discover our exquisite collection of handcrafted gold and silver jewelry. Shop rings, necklaces, and bracelets. | مجموعه‌ای بی‌نظیر از جواهرات دست‌ساز طلا و نقره. خرید انگشتر، گردنبند و دستبند.',
   keywords: ['gold jewelry', 'silver jewelry', 'handcrafted jewelry', 'جواهرات طلا', 'جواهرات نقره', 'خرید طلا', 'KIMOROJO'],
@@ -16,12 +17,14 @@ export const metadata: Metadata = {
     description: 'Discover our exquisite collection of handcrafted gold and silver jewelry. | مجموعه‌ای بی‌نظیر از جواهرات دست‌ساز طلا و نقره.',
     type: 'website',
     locale: 'en_US',
-    alternateLocale: 'fa_IR',
+    alternateLocale: ['fa_IR'],
+    images: [{ url: '/images/hero-cover.jpg', alt: 'KIMOROJO Jewelry' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'KIMOROJO | Premium Handcrafted Gold & Silver Jewelry | جواهرات دست‌ساز طلا و نقره',
     description: 'Discover our exquisite collection of handcrafted gold and silver jewelry. | مجموعه‌ای بی‌نظیر از جواهرات دست‌ساز طلا و نقره.',
+    images: ['/images/hero-cover.jpg'],
   },
 };
 

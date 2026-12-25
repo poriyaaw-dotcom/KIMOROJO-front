@@ -8,8 +8,20 @@ import Footer from "@/components/Footer";
 import MobileBottomNav from "@/components/MobileBottomNav";
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://kimorojo.ir'),
   title: "KIMOROJO | Premium Jewelry",
   description: "Elegant gold and silver accessories.",
+  openGraph: {
+    title: "KIMOROJO | Premium Jewelry",
+    description: "Elegant gold and silver accessories.",
+    images: [{ url: '/images/hero-cover.jpg', alt: 'KIMOROJO Jewelry' }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "KIMOROJO | Premium Jewelry",
+    description: "Elegant gold and silver accessories.",
+    images: ['/images/hero-cover.jpg'],
+  },
 };
 
 export default function RootLayout({
@@ -18,7 +30,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    // FIXED: Removed dir="rtl" to prevent the entire page layout (like the header) from flipping
     <html lang="fa">
       <body className="font-sans antialiased flex flex-col min-h-screen">
         <LanguageProvider>
